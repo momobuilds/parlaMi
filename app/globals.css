@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 42 31% 97%;
+    --foreground: 0 0% 9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
+    --primary: 173 41% 31%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 39 52% 91%;
+    --secondary-foreground: 0 0% 12%;
+    --muted: 36 24% 92%;
+    --muted-foreground: 0 0% 40%;
+    --accent: 8 62% 92%;
+    --accent-foreground: 7 55% 35%;
+    --destructive: 0 70% 47%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 35 22% 84%;
+    --input: 35 22% 84%;
+    --ring: 173 41% 31%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 0 0% 7%;
+    --foreground: 36 24% 94%;
+    --card: 0 0% 10%;
+    --card-foreground: 36 24% 94%;
+    --primary: 173 35% 47%;
+    --primary-foreground: 0 0% 7%;
+    --secondary: 0 0% 16%;
+    --secondary-foreground: 36 24% 94%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 36 12% 64%;
+    --accent: 8 25% 20%;
+    --accent-foreground: 8 66% 78%;
+    --destructive: 0 63% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 173 35% 47%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    letter-spacing: 0;
+  }
+}
+
+@layer utilities {
+  .coach-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.28) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.28) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+}

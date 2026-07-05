@@ -1,0 +1,220 @@
+{
+  "sourceNote": "Original ParlaMi roadmap inspired by A1-A2 Italian classroom progression. The local Espresso PDF is treated only as a broad sequencing reference; app content is original.",
+  "units": [
+    {
+      "slug": "survival-identity",
+      "title": "Survival Identity",
+      "cefr": "A1",
+      "description": "Say who you are, where you live, and what you need without freezing.",
+      "lessons": [
+        {
+          "slug": "first-conversations",
+          "title": "First conversations that do not sound robotic",
+          "speakingGoal": "Introduce yourself, ask a simple question, and keep the exchange alive.",
+          "grammarFocus": ["articles", "essere-avere", "present-regular-verbs"],
+          "chunkFocus": ["Mi chiamo...", "Sono di...", "Abito a...", "E tu?"],
+          "missionIdeas": ["Ask a classmate where they are from.", "Introduce yourself to someone in Italian."]
+        }
+      ]
+    },
+    {
+      "slug": "bar-and-cafe",
+      "title": "Bar and Cafe Italian",
+      "cefr": "A1",
+      "description": "Order naturally, ask for prices, and use polite requests in real places.",
+      "lessons": [
+        {
+          "slug": "ordering-with-confidence",
+          "title": "Ordering with confidence",
+          "speakingGoal": "Order at a bar using polite chunks and one follow-up question.",
+          "grammarFocus": ["conditional-politeness", "prepositions-place"],
+          "chunkFocus": ["Vorrei...", "Potrei avere...?", "Quanto costa?"],
+          "missionIdeas": ["Order coffee without switching to English.", "Ask how much something costs."]
+        }
+      ]
+    },
+    {
+      "slug": "movement-and-places",
+      "title": "Movement and Places",
+      "cefr": "A2",
+      "description": "Use andare, tornare, prepositions, and ci to talk about where you go.",
+      "lessons": [
+        {
+          "slug": "going-and-returning",
+          "title": "Going and returning",
+          "speakingGoal": "Say where you go, when you return, and refer back to a place with ci.",
+          "grammarFocus": ["prepositions-place", "ci-place"],
+          "chunkFocus": ["Ci vado.", "Ci torno.", "Sto cercando...", "Dove posso...?"],
+          "missionIdeas": ["Ask for directions using Dove posso.", "Use ci once in a real conversation."]
+        }
+      ]
+    },
+    {
+      "slug": "shopping-and-quantity",
+      "title": "Shopping and Quantity",
+      "cefr": "A2",
+      "description": "Buy things, talk about amounts, and use ne for quantities and ideas.",
+      "lessons": [
+        {
+          "slug": "buying-and-choosing",
+          "title": "Buying and choosing",
+          "speakingGoal": "Ask for an item, choose a quantity, and react naturally.",
+          "grammarFocus": ["ne-quantity"],
+          "chunkFocus": ["Ne prendo due.", "Non ne ho idea."],
+          "missionIdeas": ["Buy fruit or bread using a quantity.", "Use ne when answering a quantity question."]
+        }
+      ]
+    },
+    {
+      "slug": "past-stories",
+      "title": "Past Stories",
+      "cefr": "A2",
+      "description": "Talk about what happened recently and stop overusing the present tense.",
+      "lessons": [
+        {
+          "slug": "what-happened",
+          "title": "What happened?",
+          "speakingGoal": "Tell a short story about yesterday with passato prossimo.",
+          "grammarFocus": ["passato-prossimo", "imperfetto"],
+          "chunkFocus": ["Ieri ho...", "Sono andato/a..."],
+          "missionIdeas": ["Tell someone one thing you did yesterday.", "Use passato prossimo once with essere."]
+        }
+      ]
+    }
+  ],
+  "grammarConcepts": [
+    {
+      "slug": "articles",
+      "title": "Articles and Gender",
+      "category": "nouns",
+      "cefr": "A1",
+      "priority": 5,
+      "explanation": "Italian nouns usually travel with an article. Learn the pair: il caffè, la lezione, lo studente.",
+      "examples": ["il corso", "la casa", "l'amico", "gli studenti", "le domande"],
+      "commonMistakes": ["Using one article for every noun", "Forgetting plural articles", "Learning words without gender"],
+      "exercises": [{"type": "transform", "prompt": "Make this plural: il giorno", "answer": "i giorni"}]
+    },
+    {
+      "slug": "essere-avere",
+      "title": "Essere and Avere",
+      "category": "verbs",
+      "cefr": "A1",
+      "priority": 5,
+      "explanation": "Essere tells identity, state, origin, and location. Avere tells possession, age, and expressions like ho fame.",
+      "examples": ["Sono stanco.", "Ho ventotto anni.", "Siamo in Italia.", "Hai una domanda?"],
+      "commonMistakes": ["Saying sono fame", "Using avere for location", "Forgetting subject endings"],
+      "exercises": [{"type": "fill", "prompt": "Io ___ fame.", "answer": "ho"}]
+    },
+    {
+      "slug": "present-regular-verbs",
+      "title": "Present Tense Core",
+      "category": "verbs",
+      "cefr": "A1",
+      "priority": 5,
+      "explanation": "The present tense is your speaking engine. Learn useful first-person and question forms before memorizing every table.",
+      "examples": ["Parlo italiano.", "Prendi un caffè?", "Vivo in Italia.", "Studiamo insieme."],
+      "commonMistakes": ["Leaving verbs in the infinitive", "Mixing endings", "Overusing io"],
+      "exercises": [{"type": "transform", "prompt": "io / parlare", "answer": "parlo"}]
+    },
+    {
+      "slug": "prepositions-place",
+      "title": "Prepositions for Places",
+      "category": "prepositions",
+      "cefr": "A1/A2",
+      "priority": 5,
+      "explanation": "Prepositions become easier when tied to movement chunks: vado a scuola, torno in Iran, sono al bar.",
+      "examples": ["Vado a lezione.", "Torno in Iran.", "Sono al supermercato.", "Passo da Marco."],
+      "commonMistakes": ["Saying torno Iran", "Using a for countries", "Translating English prepositions one by one"],
+      "exercises": [{"type": "fill", "prompt": "Torno ___ Iran domani.", "answer": "in"}]
+    },
+    {
+      "slug": "ci-place",
+      "title": "Ci for Places",
+      "category": "pronouns",
+      "cefr": "A2",
+      "priority": 4,
+      "explanation": "Ci can replace a place you already mentioned. It makes your Italian less repetitive and more natural.",
+      "examples": ["Vai al mercato? Sì, ci vado.", "Torni in classe? Ci torno alle tre.", "Abiti a Milano? No, non ci abito."],
+      "commonMistakes": ["Repeating the place", "Putting ci after the conjugated verb", "Using ci for people"],
+      "exercises": [{"type": "rewrite", "prompt": "Replace al supermercato: Vado al supermercato domani.", "answer": "Ci vado domani."}]
+    },
+    {
+      "slug": "ne-quantity",
+      "title": "Ne for Quantity and Ideas",
+      "category": "pronouns",
+      "cefr": "A2",
+      "priority": 4,
+      "explanation": "Ne replaces a thing when the amount matters: two of them, some of it, none of it.",
+      "examples": ["Ne prendo due.", "Non ne ho bisogno.", "Quanti ne vuoi?", "Non ne ho idea."],
+      "commonMistakes": ["Dropping ne after quantity questions", "Using lo instead of ne", "Putting ne after the verb"],
+      "exercises": [{"type": "rewrite", "prompt": "Avoid repeating cornetti: Prendo due cornetti.", "answer": "Ne prendo due."}]
+    },
+    {
+      "slug": "reflexive-verbs",
+      "title": "Reflexive Verbs",
+      "category": "verbs",
+      "cefr": "A2",
+      "priority": 3,
+      "explanation": "Reflexive verbs often describe routines and changes of state: mi sveglio, ti alzi, si chiama.",
+      "examples": ["Mi sveglio presto.", "Ti trovi bene?", "Si chiama Luca.", "Ci vediamo domani."],
+      "commonMistakes": ["Forgetting the pronoun", "Using English order", "Confusing reflexive ci with place ci"],
+      "exercises": [{"type": "fill", "prompt": "Io ___ sveglio alle sette.", "answer": "mi"}]
+    },
+    {
+      "slug": "passato-prossimo",
+      "title": "Passato Prossimo",
+      "category": "verbs",
+      "cefr": "A2",
+      "priority": 5,
+      "explanation": "Passato prossimo tells completed past events. It uses avere or essere plus a past participle: ho studiato, sono andato/a.",
+      "examples": ["Ho finito il corso.", "Sono andato al mercato.", "Abbiamo parlato italiano.", "Hai capito?"],
+      "commonMistakes": ["Using infinitive after dopo", "Forgetting agreement with essere", "Choosing the wrong auxiliary"],
+      "exercises": [{"type": "transform", "prompt": "io / finire / studiare", "answer": "ho finito di studiare"}]
+    },
+    {
+      "slug": "imperfetto",
+      "title": "Imperfetto",
+      "category": "verbs",
+      "cefr": "A2/B1 bridge",
+      "priority": 2,
+      "explanation": "Imperfetto describes background, habits, and ongoing past situations. It is the scenery behind completed events.",
+      "examples": ["Quando ero piccolo...", "Faceva freddo.", "Studiavo ogni giorno.", "Volevo chiederti una cosa."],
+      "commonMistakes": ["Using passato prossimo for every past sentence", "Forgetting common irregular forms", "Treating it as only was/were"],
+      "exercises": [{"type": "fill", "prompt": "Quando ___ a Milano, prendevo il tram.", "answer": "ero"}]
+    },
+    {
+      "slug": "conditional-politeness",
+      "title": "Conditional for Politeness",
+      "category": "verbs",
+      "cefr": "A2",
+      "priority": 3,
+      "explanation": "Vorrei and potrei let you ask without sounding too blunt. You can sound kinder before learning the whole table.",
+      "examples": ["Vorrei un caffè.", "Potrei avere il conto?", "Mi piacerebbe provare.", "Potrebbe aiutarmi?"],
+      "commonMistakes": ["Using voglio in service situations", "Depending only on per favore", "Mixing posso and potrei"],
+      "exercises": [{"type": "rewrite", "prompt": "Make polite: Voglio un cornetto.", "answer": "Vorrei un cornetto."}]
+    }
+  ],
+  "vocabularyChunks": [
+    {"chunk": "Mi chiamo...", "translation": "My name is...", "pronunciation": "mee KYAH-moh", "difficulty": 1, "tags": ["identity"], "examples": ["Mi chiamo Mosi.", "Ciao, mi chiamo Marco."]},
+    {"chunk": "Sono di...", "translation": "I am from...", "pronunciation": "SOH-noh dee", "difficulty": 1, "tags": ["identity"], "examples": ["Sono di Teheran.", "Di dove sei? Sono di Londra."]},
+    {"chunk": "Abito a...", "translation": "I live in...", "pronunciation": "AH-bee-toh ah", "difficulty": 1, "tags": ["places"], "examples": ["Abito a Bologna.", "Abito in Italia da poco."]},
+    {"chunk": "Vorrei...", "translation": "I would like...", "pronunciation": "vohr-RAY", "difficulty": 2, "tags": ["polite", "ordering"], "examples": ["Vorrei un caffè.", "Vorrei parlare meglio italiano."]},
+    {"chunk": "Potrei avere...?", "translation": "Could I have...?", "pronunciation": "poh-TRAY ah-VEH-reh", "difficulty": 2, "tags": ["polite", "ordering"], "examples": ["Potrei avere il conto?", "Potrei avere una busta?"]},
+    {"chunk": "Quanto costa?", "translation": "How much does it cost?", "pronunciation": "KWAN-toh KOS-tah", "difficulty": 1, "tags": ["shopping"], "examples": ["Quanto costa questo?", "Scusi, quanto costa?"]},
+    {"chunk": "Sto cercando...", "translation": "I am looking for...", "pronunciation": "stoh cher-KAN-doh", "difficulty": 2, "tags": ["places", "shopping"], "examples": ["Sto cercando la stazione.", "Sto cercando un quaderno."]},
+    {"chunk": "Dove posso...?", "translation": "Where can I...?", "pronunciation": "DOH-veh POS-soh", "difficulty": 2, "tags": ["directions"], "examples": ["Dove posso comprare il biglietto?", "Dove posso sedermi?"]},
+    {"chunk": "Ci vado.", "translation": "I go there.", "pronunciation": "chee VAH-doh", "difficulty": 3, "tags": ["ci", "places"], "examples": ["Vai al mercato? Sì, ci vado.", "Ci vado dopo lezione."]},
+    {"chunk": "Ci torno.", "translation": "I go back there.", "pronunciation": "chee TOR-noh", "difficulty": 3, "tags": ["ci", "places"], "examples": ["Ci torno domani.", "Se mi piace, ci torno."]},
+    {"chunk": "Non ne ho idea.", "translation": "I have no idea.", "pronunciation": "non neh oh ee-DEH-ah", "difficulty": 3, "tags": ["ne", "conversation"], "examples": ["Quando parte? Non ne ho idea.", "Dov'è Marco? Non ne ho idea."]},
+    {"chunk": "Ne prendo due.", "translation": "I will take two of them.", "pronunciation": "neh PREN-doh DOO-eh", "difficulty": 3, "tags": ["ne", "shopping"], "examples": ["Sono buoni? Ne prendo due.", "Quanti ne vuole? Ne prendo due."]},
+    {"chunk": "Ieri ho...", "translation": "Yesterday I...", "pronunciation": "YEH-ree oh", "difficulty": 2, "tags": ["past"], "examples": ["Ieri ho studiato.", "Ieri ho parlato con la mia insegnante."]},
+    {"chunk": "Sono andato/a...", "translation": "I went...", "pronunciation": "SOH-noh an-DAH-toh/tah", "difficulty": 3, "tags": ["past", "movement"], "examples": ["Sono andato al supermercato.", "Sono andata a lezione."]}
+  ],
+  "achievements": [
+    {"slug": "seven-day-streak", "title": "Seven-Day Spark", "description": "Complete seven days in a row.", "icon": "flame", "metric": "currentStreak", "threshold": 7},
+    {"slug": "thirty-day-streak", "title": "Thirty-Day Engine", "description": "Complete thirty days in a row.", "icon": "calendar", "metric": "currentStreak", "threshold": 30},
+    {"slug": "hundred-conversations", "title": "Hundred Real Talks", "description": "Log 100 real Italian conversations.", "icon": "messages-square", "metric": "realConversations", "threshold": 100},
+    {"slug": "thousand-corrections", "title": "Mistake Alchemist", "description": "Store 1000 corrected sentences.", "icon": "sparkles", "metric": "correctedSentences", "threshold": 1000},
+    {"slug": "first-five-minute-chat", "title": "Five-Minute Voice", "description": "Complete your first five-minute conversation.", "icon": "mic", "metric": "realConversations", "threshold": 1}
+  ]
+}

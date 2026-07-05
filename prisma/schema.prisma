@@ -1,0 +1,357 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum SessionStatus {
+  planned
+  active
+  completed
+  skipped
+}
+
+enum ReviewItemType {
+  grammar
+  vocabulary
+  mistake
+}
+
+enum ReviewRating {
+  again
+  hard
+  good
+  easy
+}
+
+enum RoastLevel {
+  gentle
+  funny
+  savage
+}
+
+enum MissionStatus {
+  planned
+  completed
+  skipped
+}
+
+model User {
+  id                 String              @id @default(cuid())
+  name               String              @default("Mosi")
+  email              String?             @unique
+  nativeLanguage     String              @default("English")
+  targetLanguage     String              @default("Italian")
+  currentCity        String              @default("Italy")
+  currentLevel       String              @default("A1/A2")
+  goal               String              @default("Speak Italian fluently as quickly as possible")
+  dailyMinuteTarget  Int                 @default(30)
+  currentStreak      Int                 @default(0)
+  longestStreak      Int                 @default(0)
+  totalStudyMinutes  Int                 @default(0)
+  realConversations  Int                 @default(0)
+  correctedSentences Int                 @default(0)
+  roastLevel         RoastLevel          @default(funny)
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+  settings           Setting?
+  grammarConcepts    GrammarConcept[]
+  vocabularyChunks   VocabularyChunk[]
+  mistakes           Mistake[]
+  reviewItems        ReviewItem[]
+  reviewLogs         ReviewLog[]
+  studySessions      StudySession[]
+  dailySessions      DailySession[]
+  missions           Mission[]
+  reflections        Reflection[]
+  achievements       UserAchievement[]
+  statisticSnapshots StatisticSnapshot[]
+  levelEstimates     LevelEstimate[]
+  lessons            LessonProgress[]
+}
+
+model Setting {
+  id                   String   @id @default(cuid())
+  userId               String   @unique
+  user                 User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  ollamaHost           String   @default("http://localhost:11434")
+  ollamaModel          String   @default("qwen2.5:7b")
+  theme                String   @default("system")
+  voiceModeEnabled     Boolean  @default(false)
+  correctionStrictness Int      @default(70)
+  coachPersonality     String   @default("warm, direct, playful")
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}
+
+model Unit {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  title        String
+  description  String
+  roadmapOrder Int
+  cefr         String
+  lessons      Lesson[]
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Lesson {
+  id              String             @id @default(cuid())
+  unitId          String
+  unit            Unit               @relation(fields: [unitId], references: [id], onDelete: Cascade)
+  slug            String             @unique
+  title           String
+  speakingGoal    String
+  grammarFocus    Json
+  chunkFocus      Json
+  missionIdeas    Json
+  order           Int
+  progress        LessonProgress[]
+  grammarConcepts GrammarConcept[]
+  vocabulary      VocabularyChunk[]
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+}
+
+model LessonProgress {
+  id          String    @id @default(cuid())
+  userId      String
+  lessonId    String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson      Lesson    @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  status      String    @default("not_started")
+  completedAt DateTime?
+  notes       String?
+
+  @@unique([userId, lessonId])
+}
+
+model GrammarConcept {
+  id             String       @id @default(cuid())
+  userId         String
+  lessonId       String?
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson         Lesson?      @relation(fields: [lessonId], references: [id], onDelete: SetNull)
+  slug           String
+  title          String
+  category       String
+  cefr           String
+  explanation    String
+  examples       Json
+  commonMistakes Json
+  exercises      Json
+  manualSummary  String?
+  mastery        Int          @default(10)
+  priority       Int          @default(3)
+  reviewItems    ReviewItem[]
+  mistakes       Mistake[]
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@unique([userId, slug])
+}
+
+model VocabularyChunk {
+  id            String       @id @default(cuid())
+  userId        String
+  lessonId      String?
+  user          User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson        Lesson?      @relation(fields: [lessonId], references: [id], onDelete: SetNull)
+  chunk         String
+  translation   String
+  pronunciation String
+  examples      Json
+  difficulty    Int          @default(2)
+  tags          Json
+  manualSummary String?
+  mastery       Int          @default(10)
+  reviewItems   ReviewItem[]
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+
+  @@unique([userId, chunk])
+}
+
+model Mistake {
+  id                String          @id @default(cuid())
+  userId            String
+  grammarTopicId    String?
+  user              User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  grammarTopic      GrammarConcept? @relation(fields: [grammarTopicId], references: [id], onDelete: SetNull)
+  originalSentence  String
+  correctedSentence String
+  naturalSentence   String
+  explanation       String
+  mistakeTags       Json
+  exercises         Json
+  difficulty        Int             @default(3)
+  timesRepeated     Int             @default(0)
+  mastered          Boolean         @default(false)
+  source            String          @default("correction")
+  reviewItems       ReviewItem[]
+  createdAt         DateTime        @default(now())
+  updatedAt         DateTime        @updatedAt
+}
+
+model ReviewItem {
+  id                String           @id @default(cuid())
+  userId            String
+  itemType          ReviewItemType
+  grammarConceptId  String?
+  vocabularyChunkId String?
+  mistakeId         String?
+  user              User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  grammarConcept    GrammarConcept?  @relation(fields: [grammarConceptId], references: [id], onDelete: Cascade)
+  vocabularyChunk   VocabularyChunk? @relation(fields: [vocabularyChunkId], references: [id], onDelete: Cascade)
+  mistake           Mistake?         @relation(fields: [mistakeId], references: [id], onDelete: Cascade)
+  dueAt             DateTime         @default(now())
+  intervalDays      Int              @default(0)
+  easeFactor        Float            @default(2.5)
+  repetitions       Int              @default(0)
+  lapses            Int              @default(0)
+  lastReviewedAt    DateTime?
+  createdAt         DateTime         @default(now())
+  updatedAt         DateTime         @updatedAt
+  logs              ReviewLog[]
+
+  @@index([userId, dueAt])
+}
+
+model ReviewLog {
+  id             String       @id @default(cuid())
+  userId         String
+  reviewItemId   String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reviewItem     ReviewItem   @relation(fields: [reviewItemId], references: [id], onDelete: Cascade)
+  rating         ReviewRating
+  responseTimeMs Int?
+  reviewedAt     DateTime     @default(now())
+}
+
+model StudySession {
+  id               String        @id @default(cuid())
+  userId           String
+  user             User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date             DateTime
+  title            String
+  status           SessionStatus @default(planned)
+  totalMinutes     Int           @default(30)
+  completedMinutes Int           @default(0)
+  segments         Json
+  generatedFrom    Json
+  summary          String?
+  coachNote        String?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  dailySession     DailySession?
+
+  @@unique([userId, date])
+}
+
+model DailySession {
+  id             String        @id @default(cuid())
+  userId         String
+  studySessionId String        @unique
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  studySession   StudySession  @relation(fields: [studySessionId], references: [id], onDelete: Cascade)
+  date           DateTime
+  plan           Json
+  status         SessionStatus @default(planned)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@unique([userId, date])
+}
+
+model Mission {
+  id               String        @id @default(cuid())
+  userId           String
+  user             User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date             DateTime
+  title            String
+  mission          String
+  requiredPattern  String?
+  usefulPhrases    Json
+  vocabulary       Json
+  status           MissionStatus @default(planned)
+  confidenceRating Int?
+  reflection       String?
+  aiFeedback       String?
+  generatedFrom    Json
+  completedAt      DateTime?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+
+  @@unique([userId, date])
+}
+
+model Reflection {
+  id                String   @id @default(cuid())
+  userId            String
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date              DateTime
+  spokeItalian      Boolean
+  content           String
+  correctedContent  String?
+  naturalVersion    String?
+  improvementNotes  String?
+  extractedMistakes Json
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  @@unique([userId, date])
+}
+
+model AchievementDefinition {
+  id          String            @id @default(cuid())
+  slug        String            @unique
+  title       String
+  description String
+  icon        String
+  metric      String
+  threshold   Int
+  createdAt   DateTime          @default(now())
+  users       UserAchievement[]
+}
+
+model UserAchievement {
+  id            String                @id @default(cuid())
+  userId        String
+  achievementId String
+  user          User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  achievement   AchievementDefinition @relation(fields: [achievementId], references: [id], onDelete: Cascade)
+  unlockedAt    DateTime              @default(now())
+
+  @@unique([userId, achievementId])
+}
+
+model StatisticSnapshot {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date      DateTime
+  scope     String
+  metrics   Json
+  createdAt DateTime @default(now())
+
+  @@unique([userId, date, scope])
+}
+
+model LevelEstimate {
+  id         String   @id @default(cuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  date       DateTime @default(now())
+  listening  Int      @default(20)
+  speaking   Int      @default(18)
+  grammar    Int      @default(25)
+  vocabulary Int      @default(24)
+  writing    Int      @default(22)
+  overall    Int      @default(22)
+  cefr       String   @default("A1/A2")
+  rationale  String
+}
